@@ -22,7 +22,7 @@ export default function ReceiptLandingPage() {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <div ref={receiptRef} className={`bg-yellow-50 shadow-lg max-w-md w-full  relative`}>
+      <div ref={receiptRef} className="bg-yellow-50 text-zinc-950 shadow-lg max-w-md w-full relative">
         {dimensions.width > 0 && dimensions.height > 0 && (
           <DrawingCanvas width={dimensions.width} height={dimensions.height} />
         )}
@@ -40,42 +40,51 @@ export default function ReceiptLandingPage() {
           </div>
           <div className="space-y-2 text-sm flex-grow leading-tight">
             <h1 className="text-xl font-bold text-center uppercase tracking-wider">Antonio Carlos Filho</h1>
-            <p className="text-center text-xs uppercase tracking-wide">Developer and Scientist</p>
+            <p className="text-center text-xs uppercase tracking-wide">Senior Full Stack Engineer / Tech Lead</p>
             <Link href='mailto:acfilho@acfilho.dev' >
               <p className="text-center text-xs">acfilho@acfilho.dev</p>
             </Link>
             <div className="border-t border-gray-400 pt-2 mt-4">
-              <div className="flex justify-between items-start py-2">
+              <div className="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <Link href="https://murabei.com">
+                    <span className="font-bold">Murabei Data Science</span>
+                  </Link>
+                  <p className="text-xs">Led AI-assisted web platforms with Next.js, Python, ML systems, and CI/CD</p>
+                </div>
+                <span className="font-bold whitespace-nowrap">2024-26</span>
+              </div>
+              <div className="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <Link href="https://trapiche.cloud">
+                    <span className="font-bold">Trapiche Cloud</span>
+                  </Link>
+                  <p className="text-xs">Brazilian PaaS built with Golang, Kubernetes, Docker, and Cloudflare</p>
+                </div>
+                <span className="font-bold whitespace-nowrap">2025+</span>
+              </div>
+              <div className="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <span className="font-bold">PayPal API Monitoring</span>
+                  <p className="text-xs">Led merchant monitoring teams and built automation used by 20+ engineers</p>
+                </div>
+                <span className="font-bold whitespace-nowrap">2021-23</span>
+              </div>
+              <div className="flex justify-between items-start py-2 gap-6">
                 <div>
                   <Link href="https://wisio.app">
                     <span className="font-bold">wisio.app</span>
                   </Link>
-                  <p className="text-xs">AI-powered scientific writing platform</p>
+                  <p className="text-xs">AI writing assistant for researchers using Next.js, Python, and OpenAI APIs</p>
                 </div>
-                <span className="font-bold">2022</span>
+                <span className="font-bold whitespace-nowrap">2022-24</span>
               </div>
-              <div className="flex justify-between items-start py-2">
-                <div>
-                  <Link href="https://rescribo.science">
-                    <span className="font-bold">rescribo.science</span>
-                  </Link>
-                  <p className="text-xs">Scientific review marketplace</p>
-                </div>
-                <span className="font-bold">2024</span>
-              </div>
-              <div className="flex justify-between items-start py-2">
-                <div>
-                  <span className="font-bold">Fullstack Developer</span>
-                  <p className="text-xs">Next.js, React, Node.js, Golang</p>
-                </div>
-                <span className="font-bold">5+ yrs</span>
-              </div>
-              <div className="flex justify-between items-start py-2">
+              <div className="flex justify-between items-start py-2 gap-6">
                 <div>
                   <span className="font-bold">PhD Biotechnology</span>
                   <p className="text-xs">Machine Learning for CVD Diagnosis</p>
                 </div>
-                <span className="font-bold">2023</span>
+                <span className="font-bold whitespace-nowrap">2023</span>
               </div>
             </div>
             {/* <div className="border-t border-gray-400 pt-2">

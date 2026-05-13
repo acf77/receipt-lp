@@ -9,7 +9,7 @@ const receiptFont = Doto({
 
 export const metadata: Metadata = {
   title: "🧑🏽‍💻 Antonio Carlos Filho",
-  description: "developer & scientist",
+  description: "Senior Full Stack Engineer and Tech Lead",
 };
 
 export default function RootLayout({
