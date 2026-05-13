@@ -1,0 +1,236 @@
+---
+import "../styles/global.css";
+
+const linkClassName = "relative z-20 pointer-events-auto";
+const socialLinkClassName = `${linkClassName} inline-flex h-7 min-w-10 items-center justify-center border border-zinc-950 px-2 text-xs font-bold uppercase leading-none transition-colors hover:bg-zinc-950 hover:text-yellow-50 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2 focus:ring-offset-yellow-50`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Senior Full Stack Engineer and Tech Lead" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Antonio Carlos Filho</title>
+  </head>
+  <body>
+    <main class="min-h-screen bg-black flex items-center justify-center p-4">
+      <article
+        id="receipt"
+        class="bg-yellow-50 text-zinc-950 shadow-lg max-w-md w-full relative"
+      >
+        <canvas
+          id="drawing-canvas"
+          aria-label="Draw on receipt"
+          class="absolute left-0 top-0 z-10 cursor-crosshair"
+        ></canvas>
+
+        <div class="p-4 flex flex-col min-h-[700px] [font-variant-numeric:tabular-nums]">
+          <div class="flex justify-center mb-4">
+            <div class="w-24">
+              <img
+                src="/picture.png"
+                alt="Antonio Carlos Filho"
+                width="96"
+                height="96"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2 text-sm flex-grow leading-tight">
+            <h1 class="text-xl font-bold text-center uppercase tracking-wider">
+              Antonio Carlos Filho
+            </h1>
+            <p class="text-center text-xs uppercase tracking-wide">
+              Senior Full Stack Engineer / Tech Lead
+            </p>
+            <a href="mailto:acfilho@acfilho.dev" class={linkClassName}>
+              <p class="text-center text-xs">acfilho@acfilho.dev</p>
+            </a>
+
+            <div class="flex justify-center gap-2 pt-1">
+              <a
+                href="https://linkedin.com/in/acfilho"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Antonio Carlos Filho on LinkedIn"
+                class={socialLinkClassName}
+              >
+                in
+              </a>
+              <a
+                href="https://x.com/acfilho_dev"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Antonio Carlos Filho on X"
+                class={socialLinkClassName}
+              >
+                X
+              </a>
+              <a
+                href="https://wa.me/5598991940473"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Message Antonio Carlos Filho on WhatsApp"
+                class={socialLinkClassName}
+              >
+                WA
+              </a>
+            </div>
+
+            <div class="border-t border-gray-400 pt-2 mt-4">
+              <div class="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <a href="https://murabei.com" class={linkClassName}>
+                    <span class="font-bold">Murabei Data Science</span>
+                  </a>
+                  <p class="text-xs">
+                    Led AI-assisted web platforms with Next.js, Python, ML systems, and CI/CD
+                  </p>
+                </div>
+                <span class="font-bold whitespace-nowrap">2024-26</span>
+              </div>
+
+              <div class="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <a href="https://trapiche.cloud" class={linkClassName}>
+                    <span class="font-bold">Trapiche Cloud</span>
+                  </a>
+                  <p class="text-xs">
+                    Brazilian PaaS built with Golang, Kubernetes, Docker, and Cloudflare
+                  </p>
+                </div>
+                <span class="font-bold whitespace-nowrap">2025+</span>
+              </div>
+
+              <div class="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <span class="font-bold">PayPal API Monitoring</span>
+                  <p class="text-xs">
+                    Led merchant monitoring teams and built automation used by 20+ engineers
+                  </p>
+                </div>
+                <span class="font-bold whitespace-nowrap">2021-23</span>
+              </div>
+
+              <div class="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <a href="https://wisio.app" class={linkClassName}>
+                    <span class="font-bold">wisio.app</span>
+                  </a>
+                  <p class="text-xs">
+                    AI writing assistant for researchers using Next.js, Python, and OpenAI APIs
+                  </p>
+                </div>
+                <span class="font-bold whitespace-nowrap">2022-24</span>
+              </div>
+
+              <div class="flex justify-between items-start py-2 gap-6">
+                <div>
+                  <a
+                    href="https://tedebc.ufma.br/jspui/handle/tede/5456"
+                    class={linkClassName}
+                  >
+                    <span class="font-bold">PhD Biotechnology</span>
+                  </a>
+                  <p class="text-xs">Machine Learning for CVD Diagnosis</p>
+                </div>
+                <span class="font-bold whitespace-nowrap">2023</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-auto pt-4 border-t border-gray-400">
+            <div class="flex flex-col items-center">
+              <img
+                src="/signature.png"
+                alt="Antonio Carlos Filho signature"
+                width="150"
+                height="50"
+                class="w-48 h-24 object-contain"
+              />
+              <p class="text-xs mt-2">Antonio Carlos Filho</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script>
+      const receipt = document.querySelector("#receipt");
+      const canvas = document.querySelector("#drawing-canvas");
+
+      if (receipt instanceof HTMLElement && canvas instanceof HTMLCanvasElement) {
+        const context = canvas.getContext("2d");
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const resizeCanvas = () => {
+          const ratio = window.devicePixelRatio || 1;
+          const rect = receipt.getBoundingClientRect();
+          const image = context?.getImageData(0, 0, canvas.width, canvas.height);
+
+          canvas.style.width = `${rect.width}px`;
+          canvas.style.height = `${rect.height}px`;
+          canvas.width = Math.round(rect.width * ratio);
+          canvas.height = Math.round(rect.height * ratio);
+
+          context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+          if (context) {
+            context.strokeStyle = "#0000FF";
+            context.lineJoin = "round";
+            context.lineCap = "round";
+            context.lineWidth = 1;
+          }
+
+          if (context && image) {
+            context.putImageData(image, 0, 0);
+          }
+        };
+
+        const getPoint = (event: PointerEvent) => {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: event.clientX - rect.left,
+            y: event.clientY - rect.top,
+          };
+        };
+
+        const stopDrawing = () => {
+          isDrawing = false;
+        };
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        canvas.addEventListener("pointerdown", (event) => {
+          const point = getPoint(event);
+          isDrawing = true;
+          lastX = point.x;
+          lastY = point.y;
+          canvas.setPointerCapture(event.pointerId);
+        });
+
+        canvas.addEventListener("pointermove", (event) => {
+          if (!isDrawing || !context) return;
+
+          const point = getPoint(event);
+          context.beginPath();
+          context.moveTo(lastX, lastY);
+          context.lineTo(point.x, point.y);
+          context.stroke();
+          lastX = point.x;
+          lastY = point.y;
+        });
+
+        canvas.addEventListener("pointerup", stopDrawing);
+        canvas.addEventListener("pointercancel", stopDrawing);
+        canvas.addEventListener("pointerleave", stopDrawing);
+      }
+    </script>
+  </body>
+</html>
